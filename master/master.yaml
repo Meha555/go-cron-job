@@ -1,0 +1,12 @@
+web_server:
+  port: 5566
+  read_timeout: 5ms
+  write_timeout: 5ms
+  webroot: ./master/server/static
+
+etcd:
+  endpoints:
+    - localhost:2379
+  dial_timeout: 5ms
+  job_dir: /cron/jobs
+  kill_dir: /cron/kill
