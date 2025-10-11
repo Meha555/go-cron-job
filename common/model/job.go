@@ -1,8 +1,9 @@
 package model
 
-import "encoding/json"
-
-const kJobNamePrefix = "/cron/jobs/"
+import (
+	"encoding/json"
+	"strings"
+)
 
 type Job struct {
 	Name     string `json:"name"`
@@ -15,18 +16,14 @@ func (j *Job) String() string {
 	return string(jobStr)
 }
 
-func NewJob(name, command, cronExpr string) *Job {
-	return &Job{
-		Name:     kJobNamePrefix + name,
-		Command:  command,
-		CronExpr: cronExpr,
-	}
-}
-
 func ParseJob(jobStr []byte) (job *Job, err error) {
 	job = &Job{}
 	if err = json.Unmarshal(jobStr, job); err != nil {
 		return
 	}
 	return
+}
+
+func ExtractJobName(jobStr []byte, dirPrefix string) string {
+	return strings.TrimPrefix(string(jobStr), dirPrefix)
 }

@@ -1,0 +1,20 @@
+logch_cap: 1000
+jobevch_cap: 1000
+jobresch_cap: 1000
+
+batch_cap: 100
+batch_submit_timeout: 500ms
+
+etcd:
+  endpoints:
+    - localhost:2379
+  dial_timeout: 5ms
+  job_dir: /cron/jobs
+  kill_dir: /cron/kill
+
+mongodb:
+  uri: mongodb://localhost:27017/cron
+  connect_timeout: 5ms
+  database: cron
+  collection: log
+  op_timeout: 5ms
