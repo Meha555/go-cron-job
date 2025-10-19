@@ -8,6 +8,11 @@ import (
 
 	"github.com/Meha555/go-tinylog"
 	"github.com/gin-gonic/gin"
+
+	// for swagger
+
+	ginSwagger "github.com/swaggo/gin-swagger"
+	swaggerFiles "github.com/swaggo/files"
 )
 
 // WebServer 暴露HTTP接口给Web控制台
@@ -43,6 +48,9 @@ func (s *WebServer) registerRouter() {
 	s.engine = gin.Default()
 	s.httpServer.Handler = s.engine
 
+	// swagger 文档
+	s.engine.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
 	// 静态文件服务
 	s.engine.Static("/static", Cfg.WebServer.Webroot)
 	s.engine.LoadHTMLGlob(Cfg.WebServer.Webroot + "/*")
@@ -55,6 +63,7 @@ func (s *WebServer) registerRouter() {
 	apiGroup := s.engine.Group("/api/v1")
 	{
 		new(v1.JobController).RegisterRouter(apiGroup)
+		new(v1.WorkerController).RegisterRouter(apiGroup)
 		new(v1.HealthController).RegisterRouter(apiGroup)
 	}
 }

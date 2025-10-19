@@ -1,4 +1,4 @@
-package service
+package core
 
 import "go-crontab/common/model"
 

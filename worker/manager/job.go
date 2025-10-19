@@ -1,25 +1,22 @@
-package service
+package manager
 
 import (
 	"context"
+	"go-crontab/common/dal"
 	"go-crontab/common/model"
-	. "go-crontab/worker/config"
 
 	"go.etcd.io/etcd/api/v3/mvccpb"
 	clientv3 "go.etcd.io/etcd/client/v3"
 )
 
 type JobManager struct {
-	cli     *clientv3.Client
-	kv      clientv3.KV
-	lease   clientv3.Lease
-	watcher clientv3.Watcher
+	etcdHelper *dal.EtcdHelper
 }
 
 func (jm *JobManager) FetchAll(ctx context.Context, jobNamePrefix string) (foundJobs []*model.Job, revision int64, err error) {
 	logger.Debugf("FetchAll job with prefix: %s", jobNamePrefix)
 	var resp *clientv3.GetResponse
-	resp, err = jm.kv.Get(ctx, jobNamePrefix, clientv3.WithPrefix())
+	resp, err = jm.etcdHelper.KV().Get(ctx, jobNamePrefix, clientv3.WithPrefix())
 	if err != nil {
 		return
 	}
@@ -49,7 +46,7 @@ func (jm *JobManager) Watch(ctx context.Context, jobNamePrefix string, onPut Wat
 	}
 	logger.Debugf("Watch jobs with prefix: %s", jobNamePrefix)
 	opts = append(opts, clientv3.WithPrefix())
-	watchEvCh := jm.watcher.Watch(ctx, jobNamePrefix, opts...)
+	watchEvCh := jm.etcdHelper.Watcher().Watch(ctx, jobNamePrefix, opts...)
 	for watchResp := range watchEvCh {
 		for _, watchEv := range watchResp.Events {
 			switch watchEv.Type {
@@ -65,30 +62,24 @@ func (jm *JobManager) Watch(ctx context.Context, jobNamePrefix string, onPut Wat
 	}
 }
 
-func (jm *JobManager) Close() error {
-	return jm.cli.Close()
+func (jm *JobManager) Helper() *dal.EtcdHelper {
+	return jm.etcdHelper
 }
 
-var JobMgr *JobManager
-
-func init() {
-	cfg := clientv3.Config{
-		Endpoints:   Cfg.Etcd.Endpoints,
-		DialTimeout: Cfg.Etcd.DialTimeout,
-		Username:    Cfg.Etcd.Username,
-		Password:    Cfg.Etcd.Password,
-	}
-	cli, err := clientv3.New(cfg)
+func newJobManager() *JobManager {
+	etcdHelper, err := dal.NewEtcdHelper()
 	if err != nil {
 		panic(err)
 	}
-	kv := clientv3.NewKV(cli)
-	lease := clientv3.NewLease(cli)
-	watcher := clientv3.NewWatcher(cli)
-	JobMgr = &JobManager{
-		cli:     cli,
-		kv:      kv,
-		lease:   lease,
-		watcher: watcher,
+	return &JobManager{
+		etcdHelper: etcdHelper,
 	}
+}
+
+var (
+	JobMgr *JobManager
+)
+
+func init() {
+	JobMgr = newJobManager()
 }

@@ -13,6 +13,9 @@ var (
 
 	// job
 	ErrKillJobFailed = New(20000, "kill job failed")
+
+	// worker
+	ErrnoDiscoverWorkerFailed = New(30000, "discover worker failed")
 )
 
 type Errno struct {

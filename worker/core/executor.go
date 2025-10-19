@@ -1,6 +1,7 @@
-package service
+package core
 
 import (
+	"go-crontab/worker/manager"
 	"go-crontab/worker/utils/lock"
 	"math/rand"
 	"os/exec"
@@ -27,7 +28,7 @@ func NewJobExecutor(scher *JobScheduler) *JobExecutor {
 }
 
 func (je *JobExecutor) Execute(ctx *JobExecuteContext) {
-	lock := lock.NewDistributeLock(JobMgr.kv, JobMgr.lease, ctx.Job.Name, 5*time.Second)
+	lock := lock.NewDistributeLock(manager.JobMgr.Helper().KV(), manager.JobMgr.Helper().Lease(), ctx.Job.Name, 5*time.Second)
 
 	var result *JobExecuteResult = &JobExecuteResult{
 		ExecCtx: ctx,

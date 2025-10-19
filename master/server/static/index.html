@@ -233,7 +233,7 @@
 
                 // 请求/job/log接口
                 $.ajax({
-                    url: "/job/log",
+                    url: "/api/v1/jobs/logs",
                     dataType: 'json',
                     data: {name: jobName},
                     success: function(resp) {

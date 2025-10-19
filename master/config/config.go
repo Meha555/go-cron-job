@@ -1,12 +1,16 @@
 package config
 
-import "time"
+import (
+	"go-crontab/common/config"
+	"time"
+)
 
 var Cfg *Config
 
 type Config struct {
-	WebServer WebServerConfig `yaml:"web_server"`
-	Etcd      EtcdConfig      `yaml:"etcd"`
+	WebServer WebServerConfig      `yaml:"web_server"`
+	Etcd      config.EtcdConfig    `yaml:"etcd"`
+	MongoDb   config.MongoDbConfig `yaml:"mongodb"`
 }
 
 type WebServerConfig struct {
@@ -14,13 +18,4 @@ type WebServerConfig struct {
 	ReadTimeout  time.Duration `yaml:"read_timeout"`
 	WriteTimeout time.Duration `yaml:"write_timeout"`
 	Webroot      string        `yaml:"webroot"`
-}
-
-type EtcdConfig struct {
-	Endpoints   []string      `yaml:"endpoints"`
-	DialTimeout time.Duration `yaml:"dial_timeout"`
-	Username    string        `yaml:"username,omitempty"`
-	Password    string        `yaml:"password,omitempty"`
-	JobDir      string        `yaml:"job_dir"`
-	KillDir     string        `yaml:"kill_dir"`
 }

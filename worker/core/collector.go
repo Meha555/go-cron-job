@@ -1,7 +1,8 @@
-package service
+package core
 
 import (
 	"context"
+	"go-crontab/common/model"
 	. "go-crontab/worker/config"
 	"time"
 
@@ -59,22 +60,10 @@ func (b *Bulk) Reset(timeout time.Duration) {
 	b.submitTimer.Reset(timeout)
 }
 
-// JobLog 任务执行后的日志记录
-type JobLog struct {
-	Name      string `bson:"name"`
-	Command   string `bson:"command"`
-	Err       string `bson:"err"`
-	Output    string `bson:"output"`
-	PlanTime  int64  `bson:"plan_time"`
-	RealTime  int64  `bson:"real_time"`
-	StartTime int64  `bson:"start_time"`
-	EndTime   int64  `bson:"end_time"`
-}
-
 type JobCollector struct {
 	cli           *mongo.Client
 	logCollection *mongo.Collection
-	logCh         chan *JobLog
+	logCh         chan *model.JobLog
 }
 
 func NewCollector(uri string, timeout time.Duration) *JobCollector {
@@ -86,7 +75,7 @@ func NewCollector(uri string, timeout time.Duration) *JobCollector {
 	c := &JobCollector{
 		cli:           cli,
 		logCollection: cli.Database(Cfg.MongoDb.Database).Collection(Cfg.MongoDb.Collection),
-		logCh:         make(chan *JobLog, Cfg.LogChCap),
+		logCh:         make(chan *model.JobLog, Cfg.LogChCap),
 	}
 	go c.doCollect()
 	return c
@@ -120,7 +109,7 @@ func (jc *JobCollector) Submit(bulk *Bulk) error {
 	return err
 }
 
-func (js *JobCollector) SendLog(jobLog *JobLog) {
+func (js *JobCollector) SendLog(jobLog *model.JobLog) {
 	select {
 	case js.logCh <- jobLog:
 	default:

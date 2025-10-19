@@ -1,4 +1,4 @@
-package service
+package core
 
 import (
 	"context"
@@ -120,7 +120,7 @@ func (js *JobScheduler) handleJobResult(jobRes *JobExecuteResult) {
 
 	// 生成执行日志
 	if !errors.Is(jobRes.Err, lock.ErrLockBusy) {
-		jobLog := &JobLog{
+		jobLog := &model.JobLog{
 			Name:      jobRes.ExecCtx.Job.Name,
 			Command:   jobRes.ExecCtx.Job.Command,
 			Output:    string(jobRes.Output),

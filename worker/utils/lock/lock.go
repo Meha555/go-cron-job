@@ -22,7 +22,7 @@ type DistributeLock struct {
 
 	kv                  clientv3.KV
 	lease               clientv3.Lease
-	leaseId             clientv3.LeaseID
+	leaseID             clientv3.LeaseID
 	keepAliveCtx        context.Context
 	keepAliveCancelFunc context.CancelFunc
 	keepAliveChan       <-chan *clientv3.LeaseKeepAliveResponse
@@ -57,10 +57,10 @@ func (dl *DistributeLock) Lock() (err error) {
 	if err != nil {
 		return
 	}
-	dl.leaseId = leaseGrantResp.ID
+	dl.leaseID = leaseGrantResp.ID
 	// 2. 自动续约
 	dl.keepAliveCtx, dl.keepAliveCancelFunc = context.WithCancel(ctx)
-	dl.keepAliveChan, err = dl.lease.KeepAlive(dl.keepAliveCtx, dl.leaseId)
+	dl.keepAliveChan, err = dl.lease.KeepAlive(dl.keepAliveCtx, dl.leaseID)
 	if err != nil {
 		goto FAIL
 	}
@@ -74,7 +74,7 @@ func (dl *DistributeLock) Lock() (err error) {
 	}()
 	// 4. 提交加锁事务
 	txn = dl.kv.Txn(ctx)
-	txnResp, err = txn.If(clientv3.Compare(clientv3.CreateRevision(dl.key), "=", 0)).Then(clientv3.OpPut(dl.key, "", clientv3.WithLease(dl.leaseId))).
+	txnResp, err = txn.If(clientv3.Compare(clientv3.CreateRevision(dl.key), "=", 0)).Then(clientv3.OpPut(dl.key, "", clientv3.WithLease(dl.leaseID))).
 		Commit()
 	if err != nil {
 		goto FAIL
@@ -100,6 +100,6 @@ func (dl *DistributeLock) Unlock() (err error) {
 	}
 
 	dl.keepAliveCancelFunc()                          // 取消自动续租
-	dl.lease.Revoke(context.Background(), dl.leaseId) // 立即释放租约
+	dl.lease.Revoke(context.Background(), dl.leaseID) // 立即释放租约
 	return
 }

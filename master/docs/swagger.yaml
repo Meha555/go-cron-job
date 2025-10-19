@@ -1,0 +1,305 @@
+basePath: /api/v1
+definitions:
+  api.Errno:
+    properties:
+      code:
+        type: integer
+      msg:
+        type: string
+    type: object
+  api.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      msg:
+        type: string
+    type: object
+  model.Job:
+    properties:
+      command:
+        type: string
+      cron_expr:
+        type: string
+      name:
+        type: string
+    type: object
+  model.JobLog:
+    properties:
+      command:
+        type: string
+      end_time:
+        type: integer
+      err:
+        type: string
+      name:
+        type: string
+      output:
+        type: string
+      plan_time:
+        type: integer
+      real_time:
+        type: integer
+      start_time:
+        type: integer
+    type: object
+  model.Worker:
+    properties:
+      ip:
+        type: string
+      status:
+        $ref: '#/definitions/model.WorkerStatus'
+    type: object
+  model.WorkerStatus:
+    enum:
+    - running
+    - stopped
+    type: string
+    x-enum-varnames:
+    - kWorkerStatusRunning
+    - kWorkerStatusStopped
+host: localhost:5566
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: go-crontab master API
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: go-crontab master API
+  version: "1.0"
+paths:
+  /api/v1/health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/api.Response'
+            - properties:
+                data:
+                  type: string
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Health check
+  /api/v1/jobs:
+    post:
+      parameters:
+      - description: job
+        in: body
+        name: job
+        required: true
+        schema:
+          $ref: '#/definitions/model.Job'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Job'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Errno'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Create or update a job
+  /api/v1/jobs/:
+    delete:
+      parameters:
+      - description: job name
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Job'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Errno'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Delete a job
+    get:
+      parameters:
+      - description: job name
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Job'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Errno'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Get a job
+  /api/v1/jobs/kill:
+    get:
+      parameters:
+      - description: job name
+        in: query
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Errno'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Kill a job
+  /api/v1/jobs/logs:
+    get:
+      parameters:
+      - description: job name
+        in: query
+        name: name
+        required: true
+        type: string
+      - description: skip number
+        in: query
+        name: skip
+        type: integer
+      - description: limit number
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.JobLog'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Errno'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Get job logs
+  /api/v1/jobs/prefix:
+    get:
+      parameters:
+      - description: job name prefix
+        in: query
+        name: prefix
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Job'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Errno'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Get jobs with prefix
+  /api/v1/jobs/prefix/:
+    delete:
+      parameters:
+      - description: job name prefix
+        in: query
+        name: prefix
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/model.Job'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.Errno'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/api.Errno'
+      summary: Delete jobs with prefix
+  /workers:
+    get:
+      description: 列出所有worker节点
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/api.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.Worker'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            allOf:
+            - $ref: '#/definitions/api.Response'
+            - properties:
+                data:
+                  type: string
+              type: object
+      summary: 列出所有worker节点
+      tags:
+      - worker
+swagger: "2.0"

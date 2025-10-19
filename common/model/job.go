@@ -27,3 +27,15 @@ func ParseJob(jobStr []byte) (job *Job, err error) {
 func ExtractJobName(jobStr []byte, dirPrefix string) string {
 	return strings.TrimPrefix(string(jobStr), dirPrefix)
 }
+
+// JobLog 任务执行后的日志记录
+type JobLog struct {
+	Name      string `json:"name" bson:"name"`
+	Command   string `json:"command" bson:"command"`
+	Err       string `json:"err" bson:"err"`
+	Output    string `json:"output" bson:"output"`
+	PlanTime  int64  `json:"plan_time" bson:"plan_time"`
+	RealTime  int64  `json:"real_time" bson:"real_time"`
+	StartTime int64  `json:"start_time" bson:"start_time"`
+	EndTime   int64  `json:"end_time" bson:"end_time"`
+}

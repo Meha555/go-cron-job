@@ -10,3 +10,11 @@ etcd:
   dial_timeout: 5ms
   job_dir: /cron/jobs
   kill_dir: /cron/kill
+  worker_dir: /cron/workers
+
+mongodb:
+  uri: mongodb://localhost:27017/cron
+  connect_timeout: 5ms
+  database: cron
+  collection: log
+  op_timeout: 5ms
