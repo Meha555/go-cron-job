@@ -1,4 +1,4 @@
-module go-crontab
+module go-cron-job
 
 go 1.24.4
 

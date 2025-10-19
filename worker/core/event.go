@@ -1,6 +1,6 @@
 package core
 
-import "go-crontab/common/model"
+import "go-cron-job/common/model"
 
 type JobEventType int
 

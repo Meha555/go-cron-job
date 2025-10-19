@@ -2,9 +2,9 @@ package core
 
 import (
 	"context"
-	"go-crontab/common/model"
-	. "go-crontab/worker/config"
-	"go-crontab/worker/manager"
+	"go-cron-job/common/model"
+	. "go-cron-job/worker/config"
+	"go-cron-job/worker/manager"
 
 	"github.com/Meha555/go-tinylog"
 	clientv3 "go.etcd.io/etcd/client/v3"

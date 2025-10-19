@@ -2,8 +2,8 @@ package core
 
 import (
 	"context"
-	"go-crontab/common/model"
-	. "go-crontab/worker/config"
+	"go-cron-job/common/model"
+	. "go-cron-job/worker/config"
 	"time"
 
 	"go.mongodb.org/mongo-driver/mongo"

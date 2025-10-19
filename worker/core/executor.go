@@ -1,8 +1,8 @@
 package core
 
 import (
-	"go-crontab/worker/manager"
-	"go-crontab/worker/utils/lock"
+	"go-cron-job/worker/manager"
+	"go-cron-job/worker/utils/lock"
 	"math/rand"
 	"os/exec"
 	"time"

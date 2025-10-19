@@ -2,7 +2,7 @@ package mongodb
 
 import (
 	"context"
-	. "go-crontab/master/config"
+	. "go-cron-job/master/config"
 
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"

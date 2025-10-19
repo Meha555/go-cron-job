@@ -1,7 +1,7 @@
 package dal
 
 import (
-	"go-crontab/master/dal/mongodb"
+	"go-cron-job/master/dal/mongodb"
 
 	"github.com/Meha555/go-tinylog"
 )

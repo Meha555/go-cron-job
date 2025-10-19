@@ -1,9 +1,9 @@
 package v1
 
 import (
-	"go-crontab/common/model"
-	"go-crontab/master/server/api"
-	"go-crontab/master/service"
+	"go-cron-job/common/model"
+	"go-cron-job/master/server/api"
+	"go-cron-job/master/service"
 	"net/http"
 	"strconv"
 

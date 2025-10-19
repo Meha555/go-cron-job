@@ -3,9 +3,9 @@ package core
 import (
 	"context"
 	"errors"
-	"go-crontab/common/model"
-	. "go-crontab/worker/config"
-	"go-crontab/worker/utils/lock"
+	"go-cron-job/common/model"
+	. "go-cron-job/worker/config"
+	"go-cron-job/worker/utils/lock"
 	"time"
 
 	"github.com/hashicorp/cronexpr"

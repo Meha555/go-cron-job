@@ -1,8 +1,8 @@
 package server
 
 import (
-	. "go-crontab/master/config"
-	v1 "go-crontab/master/server/api/v1"
+	. "go-cron-job/master/config"
+	v1 "go-cron-job/master/server/api/v1"
 	"net/http"
 	"time"
 
@@ -11,8 +11,8 @@ import (
 
 	// for swagger
 
-	ginSwagger "github.com/swaggo/gin-swagger"
 	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 // WebServer 暴露HTTP接口给Web控制台

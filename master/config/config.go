@@ -1,7 +1,7 @@
 package config
 
 import (
-	"go-crontab/common/config"
+	"go-cron-job/common/config"
 	"time"
 )
 

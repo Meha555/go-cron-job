@@ -1,7 +1,7 @@
 package dal
 
 import (
-	. "go-crontab/master/config"
+	. "go-cron-job/master/config"
 
 	clientv3 "go.etcd.io/etcd/client/v3"
 )

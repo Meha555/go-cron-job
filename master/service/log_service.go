@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"go-crontab/common/model"
-	. "go-crontab/master/config"
+	"go-cron-job/common/model"
+	. "go-cron-job/master/config"
 
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo"

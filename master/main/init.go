@@ -2,10 +2,10 @@ package main
 
 import (
 	"flag"
-	"go-crontab/common/config"
-	. "go-crontab/master/config"
-	"go-crontab/master/dal"
-	"go-crontab/master/service"
+	"go-cron-job/common/config"
+	. "go-cron-job/master/config"
+	"go-cron-job/master/dal"
+	"go-cron-job/master/service"
 )
 
 // 限定模块的初始化顺序，避免依赖init函数的调用顺序导致的问题

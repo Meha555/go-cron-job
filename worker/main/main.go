@@ -3,10 +3,10 @@ package main
 import (
 	"context"
 	"flag"
-	"go-crontab/common/config"
-	"go-crontab/common/model"
-	. "go-crontab/worker/config"
-	"go-crontab/worker/core"
+	"go-cron-job/common/config"
+	"go-cron-job/common/model"
+	. "go-cron-job/worker/config"
+	"go-cron-job/worker/core"
 )
 
 func main() {

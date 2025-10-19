@@ -2,9 +2,9 @@ package service
 
 import (
 	"context"
-	"go-crontab/common/dal"
-	"go-crontab/common/model"
-	. "go-crontab/master/config"
+	"go-cron-job/common/dal"
+	"go-cron-job/common/model"
+	. "go-cron-job/master/config"
 	"path"
 	"strings"
 

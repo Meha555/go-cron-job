@@ -2,9 +2,9 @@ package core
 
 import (
 	"context"
-	"go-crontab/common/dal"
-	"go-crontab/common/model"
-	. "go-crontab/worker/config"
+	"go-cron-job/common/dal"
+	"go-cron-job/common/model"
+	. "go-cron-job/worker/config"
 	"path"
 
 	clientv3 "go.etcd.io/etcd/client/v3"

@@ -1,8 +1,8 @@
 package v1
 
 import (
-	"go-crontab/master/server/api"
-	"go-crontab/master/service"
+	"go-cron-job/master/server/api"
+	"go-cron-job/master/service"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

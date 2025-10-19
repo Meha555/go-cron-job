@@ -2,8 +2,8 @@ package manager
 
 import (
 	"context"
-	"go-crontab/common/dal"
-	"go-crontab/common/model"
+	"go-cron-job/common/dal"
+	"go-cron-job/common/model"
 
 	"go.etcd.io/etcd/api/v3/mvccpb"
 	clientv3 "go.etcd.io/etcd/client/v3"

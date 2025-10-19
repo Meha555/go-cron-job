@@ -64,12 +64,12 @@ info:
     email: support@swagger.io
     name: API Support
     url: http://www.swagger.io/support
-  description: go-crontab master API
+  description: go-cron-job master API
   license:
     name: Apache 2.0
     url: http://www.apache.org/licenses/LICENSE-2.0.html
   termsOfService: http://swagger.io/terms/
-  title: go-crontab master API
+  title: go-cron-job master API
   version: "1.0"
 paths:
   /api/v1/health:
